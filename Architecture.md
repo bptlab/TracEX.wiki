@@ -1,3 +1,17 @@
-=> Alle Pipelines und kurz paar sätze zu jedem modul
-=> Screenshots von Folien aus Technical Presentation d.h. FMC, Datenbank Schema, Klassendiagramm Module (hier zu dann auch ein How to add a new module, auf was muss man achten, wo muss ich was hinzufügen?)
-=> Erklärung der Modellierung und Design Entscheidung und welche Vorteile es bietet
+# Components Communication
+=> FMC
+=> zu jeder sache paar sätze und wie es zusammenhängt
+=> Erklärung + Design enscheidung und welche Vorteile es bietet
+=> Zum Schluss auf Modules damit überleitung zu nächstem
+
+# Modules
+=> Klassendiagram Modules
+=> Erklärung + Design enscheidung und welche Vorteile es bietet
+## Current Modules
+=> zu jedem unserer aktuelen Modules nen satz
+
+## How to add new modules
+=> kurz how to wie man das macht wo man was hinzufügen muss
+
+# Database Scheme
+=> Erklärung + Design enscheidung und welche Vorteile es bietet
