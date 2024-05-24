@@ -1,7 +1,7 @@
-TracEX is built with Django. Therefore, the basic structure adheres to the conventions detailed in the [Django Documentation](https://docs.djangoproject.com/en/5.0/). `tracex_project` is the root directory of the Django project.
-Alongside that root folder there are some config files and the `/docs` directory containing the commit messages conventions and branch naming conventions. [branch naming](https://github.com/bptlab/TracEX/blob/main/docs/guidelines/branch-naming.md), [commit messages](https://github.com/bptlab/TracEX/blob/main/docs/guidelines/branch-naming.md)
+# General
+TracEX is developed using Django, adhering to the framework's conventions as detailed in the [Django Documentation](https://docs.djangoproject.com/en/5.0/). The root directory of the project is `tracex_project`, which is accompanied by various configuration files and a `/docs` directory that includes guidelines on commit message conventions and branch naming conventions. For more details, see the [branch naming guidelines](https://github.com/bptlab/TracEX/blob/main/docs/guidelines/branch-naming.md) and [commit message guidelines](https://github.com/bptlab/TracEX/blob/main/docs/guidelines/branch-naming.md).
 
-The project is divided into 5 apps: `extraction`, `db_results`, `patient_journey_generator`, `trace_comparator` and `tracex`. Each of them groups a certain functionality. Every app contains the code to display the content to the user via the browser as well as the code required to execute the logic.
+The project is organized into five applications: `extraction`, `db_results`, `patient_journey_generator`, `trace_comparator`, and `tracex`. Each application encapsulates specific functionalities, encompassing both the user interface code and the logic execution.
 
 All apps feature Django specific files:
 - `forms.py`: defines the input options for the users and the validation for that input
@@ -15,7 +15,7 @@ Some of the apps additionally share the following directories:
 - `/migrations`: contains the migration files created by django. They log all changes made to the database schema.
 - `/logic`: contains all source code that defines logic for the specific app in addition to that, which is defined in the views
 - `/fixtures`: contains json files that populate the test database used in `/tests`
-
+---
 This outlines to content and purpose of all the apps. For a more detailed description please see [Pipelines](https://github.com/bptlab/TracEX/wiki/Pipelines).
 
 ### tracex
