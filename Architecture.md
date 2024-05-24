@@ -10,21 +10,20 @@ The main components in the communication are:
 - Patient Journey Generator: Generates artificial patient journey data.
 - Orchestrator: Central communication interface; coordinates requests and responses between modules and the front end.
 - SQLite Database: Stores intermediate and final results, allowing for data retrieval and persistence.
-- Modules: Perform specific tasks in the data processing pipeline, such as:
-    - Preprocessor: Cleans and prepares data.
-    - Activity Labeler: Identifies and labels activities.
-    - Time Extractor: Extracts timestamps.
-    - Event Type Classifier: Classifies event types.
-    - Location Extractor: Extracts location data.
-    - Metrics Analyzer: Analyzes metrics.
-    - Cohort Tagger: Extracts patient information.
+- Modules: Perform specific tasks in the data processing pipeline. Details about the modules will be provided in the following section.
 - OpenAI API: Provides an LLM interface for use in the modules.
 
 # Modules
 => Klassendiagram Modules
 => Erklärung + Design enscheidung und welche Vorteile es bietet
 ## Current Modules
-=> zu jedem unserer aktuelen Modules nen satz
+- Preprocessor: Cleans and prepares data.
+- Activity Labeler: Identifies and labels activities.
+- Time Extractor: Extracts timestamps.
+- Event Type Classifier: Classifies event types.
+- Location Extractor: Extracts location data.
+- Metrics Analyzer: Analyzes metrics.
+- Cohort Tagger: Extracts patient information.
 
 ## How to add new modules
 => kurz how to wie man das macht wo man was hinzufügen muss
