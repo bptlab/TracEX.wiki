@@ -26,7 +26,8 @@ The main components in the communication are:
 - Cohort Tagger: Extracts patient information.
 
 ## How to add new modules
-=> kurz how to wie man das macht wo man was hinzufügen muss
+To add a new module, please follow these steps:
+1. 
 
 # Database Scheme
 We've modeled the database schema of the TracEX project in the following class diagram.
