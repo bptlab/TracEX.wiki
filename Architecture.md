@@ -1,5 +1,5 @@
 # Components Communication
-We've modeled the communication of the TracEX project in the following FMC diagram.
+We have modeled the communication of the TracEX project in the following FMC diagram.
 
 ![TracEX Architecture FMC](https://github.com/bptlab/TracEX/assets/116184086/5acfd2c6-94b9-4c16-ac4d-ea8d9f4437aa)
 
@@ -27,11 +27,16 @@ The main components in the communication are:
 
 ## How to add new modules
 To add a new module, please follow these steps:
-1. asdasd
-2. asdasd
+1. Create a new Python file in the `modules/` folder and follow the naming convention of `module_<your_name>.py`.
+2. Import the abstract base class for modules with `from extraction.logic.module import Module` and let your own module class inherit from it. Please follow the naming convention of using a subject in CamelCase e.g. `ActivityLabeler`.
+3. Define a constructor for your class that sets the `name` and `description` class variables.
+4. Implement the `execute` function from the abstract base class.
+5. Import your new module class in the `orchestrator.py` file.
+6. Add your module to the dictionary `modules`, which is a variable of the `ExtractionConfiguration` class. Be aware that the order of this dictionary determines the order of execution of the modules.
+Congratulations, you have added your own module!
 
 # Database Scheme
-We've modeled the database schema of the TracEX project in the following class diagram.
+We have modeled the database schema of the TracEX project in the following class diagram.
 
 ![TracEX Database Schema](https://github.com/bptlab/TracEX/assets/116184086/be44d556-2b85-4420-861e-00c94475786e)
 
