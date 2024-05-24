@@ -1,4 +1,7 @@
 # Components Communication
+![TracEX Architecture FMC](https://github.com/bptlab/TracEX/assets/116184086/5acfd2c6-94b9-4c16-ac4d-ea8d9f4437aa)
+
+
 => FMC
 => zu jeder sache paar sätze und wie es zusammenhängt
 => Erklärung + Design enscheidung und welche Vorteile es bietet
