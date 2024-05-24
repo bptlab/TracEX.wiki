@@ -30,4 +30,15 @@ The main components in the communication are:
 => kurz how to wie man das macht wo man was hinzufügen muss
 
 # Database Scheme
-=> Erklärung + Design enscheidung und welche Vorteile es bietet
+We've modeled the database schema of the TracEX project in the following class diagram.
+
+![TracEX Database Schema](https://github.com/bptlab/TracEX/assets/116184086/be44d556-2b85-4420-861e-00c94475786e)
+
+The main components of the database schema are:
+- `Patient Journey`: It has a unique `name` and a field called `patient_journey` that stores the content of a patient journey in string representation. It has a foreign key relationship to a variable number of traces that allows for extracting multiple traces from one journey and comparing them.
+- `Trace`: Is a collection of `Event` objects. It has a foreign key relationship to a variable number of events and to exactly one patient journey and one cohort. The side effect of referencing one trace with one cohort is that one trace resembles one pipeline execution, as the cohort information get extracted during the execution.
+- `Event`: Is one row in the resulting trace. It has attributes such as `activity`, `event_type`, `start`, `end` and `duration` time information and a `location` where the event occurred. These attributes get extracted from the patient journey by the respective modules.
+- `Cohort`: Stores information about one patient from one pipeline execution. It has the attributes `age`, `sex`, `origin`, `condition` and `preexisting_condition`.
+- `Prompt`: Stores prompts in the database which are used for the different execution steps of the pipeline inside the modules. This allows the user to change the prompts without looking into the source code.
+
+The database can be accessed through the Django admin view.
