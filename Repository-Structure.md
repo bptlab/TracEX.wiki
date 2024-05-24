@@ -8,6 +8,7 @@ All apps feature Django specific files:
 - `views.py`: defines the content that is displayed for the user and executes the logic of TracEX.
 - `apps.py`: defines initialization for the app.
 - `urls.py`: defines the url paths, that are used in the app and connects a view to each of them.
+
 Some of the apps additionally share the following directories:
 - `/tests`: contains unit tests for the specific app
 - `/static`: contains all static files for the specific app, including images, CSS and JavaScript
@@ -15,7 +16,9 @@ Some of the apps additionally share the following directories:
 - `/migrations`: contains the migration files created by django. They log all changes made to the database schema.
 - `/logic`: contains all source code that defines logic for the specific app in addition to that, which is defined in the views
 - `/fixtures`: contains json files that populate the test database used in `/tests`
+
 ---
+
 This outlines to content and purpose of all the apps. For a more detailed description please see [Pipelines](https://github.com/bptlab/TracEX/wiki/Pipelines).
 
 ### tracex
