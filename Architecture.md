@@ -27,7 +27,8 @@ The main components in the communication are:
 
 ## How to add new modules
 To add a new module, please follow these steps:
-1. 
+1. asdasd
+2. asdasd
 
 # Database Scheme
 We've modeled the database schema of the TracEX project in the following class diagram.
