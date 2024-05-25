@@ -1,7 +1,7 @@
 # Components Communication
 We have modeled the communication of the TracEX project in the following FMC diagram.
 
-![TracEX Architecture FMC](https://github.com/bptlab/TracEX/assets/116184086/5acfd2c6-94b9-4c16-ac4d-ea8d9f4437aa)
+![TracEX FMC](https://github.com/bptlab/TracEX/assets/116184086/a801a685-9cb3-44bf-932b-eb9aff5feffc)
 
 The main components in the communication are:
 - User: Interacts with the system through a web browser.
