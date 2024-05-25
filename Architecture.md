@@ -14,8 +14,11 @@ The main components in the communication are:
 - OpenAI API: Provides an LLM interface for use in the modules.
 
 # Modules
-=> Klassendiagram Modules
-=> Erklärung + Design enscheidung und welche Vorteile es bietet
+We have modeled the relationship between the `Orchestrator` class and the modules in the following class diagram.
+
+![TracEX Modules Class Diagram](https://github.com/bptlab/TracEX/assets/116184086/a0ffaf88-9ab4-421f-a319-3634a07b44e3)
+
+
 ## Current Modules
 - Preprocessor: Cleans and prepares data.
 - Activity Labeler: Identifies and labels activities.
