@@ -33,6 +33,7 @@ To add a new module, please follow these steps:
 4. Implement the `execute` function from the abstract base class.
 5. Import your new module class in the `orchestrator.py` file.
 6. Add your module to the dictionary `modules`, which is a variable of the `ExtractionConfiguration` class. Be aware that the order of this dictionary determines the order of execution of the modules.
+
 Congratulations, you have added your own module!
 
 # Database Scheme
