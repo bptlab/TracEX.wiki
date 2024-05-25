@@ -39,8 +39,7 @@ Congratulations, you have added your own module!
 # Database Scheme
 We have modeled the database schema of the TracEX project in the following class diagram.
 
-![TracEX Database Schema](https://github.com/bptlab/TracEX/assets/116184086/d721a138-535a-4f64-acb5-b00820c83e26)
-
+![TracEX Database Schema](https://github.com/bptlab/TracEX/assets/116184086/d4b117c0-a1fe-409c-861e-e633a85d794f)
 
 The main components of the database schema are:
 - `Patient Journey`: It has a unique `name` and a field called `patient_journey` that stores the content of a patient journey in string representation. It has a foreign key relationship to a variable number of traces that allows for extracting multiple traces from one journey and comparing them.
