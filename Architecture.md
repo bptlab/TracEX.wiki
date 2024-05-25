@@ -14,10 +14,15 @@ The main components in the communication are:
 - OpenAI API: Provides an LLM interface for use in the modules.
 
 # Modules
-We have modeled the relationship between the `Orchestrator` class and the modules in the following class diagram.
+The following class diagram demonstrates the relationship between the `Orchestrator` class and the modules.
 
 ![TracEX Modules Class Diagram](https://github.com/bptlab/TracEX/assets/116184086/a0ffaf88-9ab4-421f-a319-3634a07b44e3)
 
+The abstract base class of the modules provides a unified interface for all pipeline steps. By implementing the `execute` function in various ways, the orchestrator can call all modules without knowing anything about their implementation. The' ExtractionConfiguration' class accomplishes the reference between the modules and the orchestrator. 
+
+Each instance of this class represents one pipeline execution and contains various important attributes for that execution. These attributes are the `patient_journey`, the `event_types` and `locations` to be extracted, the `modules` to be executed, and the `activity _key` that specifies what groups will be illustrated in the resulting directly-follows graph.
+
+We have chosen this architecture to make the pipeline steps more modular and improve maintainability and extensibility. 
 
 ## Current Modules
 - Preprocessor: Cleans and prepares data.
