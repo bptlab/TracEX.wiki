@@ -1,8 +1,6 @@
 In this repository we enforce the following coding standards.
 
-## Tools 
-
-***
+## Tools
 
 ### Pylint
 
