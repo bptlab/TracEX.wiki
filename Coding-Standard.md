@@ -43,7 +43,7 @@ In this project we use [Pylint](https://pypi.org/project/pylint/) as Linter with
     max-parents=10
 
 
-In our project we're following the PEP 8 coding standard for python (https://peps.python.org/pep-0008/).
+This ensures the [PEP 8 coding standard for python](https://peps.python.org/pep-0008/).
 
 This includes:
 * snake_case variable names
