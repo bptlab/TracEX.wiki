@@ -7,6 +7,7 @@ This includes:
 * commas at the end of list elements (i.e. list = [1,2,3,])
 * Docstrings
 * ...
+
 We have made minimal modifications for our project for improved readability and ease of use. The modifications are the extension of line length to 120 characters and the preffered use of tabs over spaces.
 
 The correct usage is ensured by Pylint as a GitHub action that runs after every code push (https://github.com/bptlab/TracEX/actions/workflows/pylint.yml).
