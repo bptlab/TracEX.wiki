@@ -5,8 +5,7 @@ In this repository we enforce the following coding standards.
 ### Pylint
 
 In this project we use Pylint as Linter with the following configuration:
-``
-[MESSAGES CONTROL]
+`[MESSAGES CONTROL]
 disable=
   too-many-arguments,
   too-many-locals,
@@ -40,7 +39,7 @@ ignore-patterns=__init__.py
 
 
 [DESIGN]
-max-parents=10``
+max-parents=10`
 In our project we're following the PEP 8 coding standard for python (https://peps.python.org/pep-0008/).
 
 This includes:
