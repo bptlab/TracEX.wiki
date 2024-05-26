@@ -1,7 +1,9 @@
 In this repository we enforce the following coding standards.
 
 ## Tools 
+
 ***
+
 ### Pylint
 
 In this project we use Pylint as Linter with the following configuration:
