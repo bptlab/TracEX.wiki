@@ -4,7 +4,7 @@ In this repository we enforce the following coding standards.
 
 ### Pylint
 
-In this project we use Pylint as Linter with the following configuration:
+In this project we use [Pylint](https://pypi.org/project/pylint/) as Linter with the following configuration:
 
 
     [MESSAGES CONTROL]
