@@ -7,9 +7,9 @@
 - Use git and run `git clone https://github.com/bptlab/TracEX` in the desired directory _(Using e.g. Git Bash)_
 
 ### Installation
-- Navigate to the root directory of TracEX in your terminal
+- Navigate to the root directory (tracex_project) of TracEX in your terminal
 - Run `install-dependencies-unix.sh` or `install-dependencies-windows.ps1`, based on your operating system _(Using e.g. Terminal)_
-- Run `python tracex/manage.py migrate` to update the database and apply all changes stored in the `migrations` folder
+- Run `python manage.py migrate` to update the database and apply all changes stored in the `migrations` folder
 
 ### Execution
 
