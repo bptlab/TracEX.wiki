@@ -27,7 +27,7 @@ Valuable insights can be gained by comparing and making patient experiences comp
 - Which exercises help alleviate symptoms for patients with pre-existing asthma?
 - Should a patient with symptom X visit a hospital or consult a doctor?
 
-Our project partners at mamahealth aim to compile thousands, possibly millions, of patient experiences in a structured form. Their goal is to bridge the gap between medical professionals and patients by directly incorporating the patients' perspectives and presenting them to the medical community.
+Our project partners at [mamahealth](https://www.mamahealth.com/) aim to compile thousands, possibly millions, of patient experiences in a structured form. Their goal is to bridge the gap between medical professionals and patients by directly incorporating the patients' perspectives and presenting them to the medical community.
 
 ## Process Mining
 
@@ -35,6 +35,4 @@ Process mining is a collection of techniques that allows the creation of graphs 
 
 ## Project Goals and Challenges
 
-Event logs are crucial as they form the basis for all subsequent steps. TracEX is dedicated to the automated generation of event logs from natural language, unstructured texts. We utilize OpenAI's GPT models for text processing. Several challenges must be addressed, including missing and incorrect information, ambiguous descriptions, irrelevant details, potential AI hallucinations, and more. Solving these problems requires extensive research and experimentation, making this project inherently exploratory.
-
-The overarching goal is to develop a pipeline that accepts texts, cleans and processes the data, and ultimately generates event logs. Additionally, we plan to design a web platform to make the pipeline user-friendly and to present the results clearly.
+Event logs are crucial as they form the basis for all subsequent steps. TracEX is dedicated to the automated generation of event logs from natural language, unstructured texts. We utilize OpenAI's GPT models (currently GPT 3.5) for text processing. Several challenges must be addressed, including missing and incorrect information, ambiguous descriptions, irrelevant details, potential AI hallucinations, and more. We managed to partially address these problems but there is still a lot of room for improvement and new ideas.
