@@ -5,7 +5,7 @@ The pipeline for extracting event logs consists of several steps, from identifyi
 
 # Overview
 
-![image](https://github.com/bptlab/TracEX/assets/105175491/fb08be17-9d24-42e6-8c49-76271fff3729)
+![image](https://github.com/bptlab/TracEX/assets/105175491/9509a7f4-a513-4b95-a43d-00d9b879891d)
 
 
 # Preprocessing Pipeline:
