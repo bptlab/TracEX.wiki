@@ -240,8 +240,11 @@ time:end_timestamp                 2023-03-15 00:00:00
 would `return Symptom Onset`
 
 ---
-
+### Add locations
 
 File Path: tracex_project/extraction/logic/modules/module_event_type_classifier.py
 
-Class:"EventTypeClassifier
+Class: LocationExtractor
+
+This is the module that extracts the location information from the patient journey to each activity.
+This means all activities are classified to the given locations "Home", "Hospital", "Doctors".
