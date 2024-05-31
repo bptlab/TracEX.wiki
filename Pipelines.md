@@ -7,6 +7,9 @@ The pipeline for extracting event logs consists of several steps, from identifyi
 
 ![image](https://github.com/bptlab/TracEX/assets/105175491/9509a7f4-a513-4b95-a43d-00d9b879891d)
 
+# Patient Journey Generator Pipeline
+![generation](https://github.com/bptlab/TracEX/assets/73845255/7cd11d14-ed2b-45e9-9336-3f3b5e180a8f)
+
 
 # Preprocessing Pipeline:
 Hier Preprocessing Text:
