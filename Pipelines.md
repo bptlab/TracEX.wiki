@@ -8,8 +8,23 @@ The pipeline for extracting event logs consists of several steps, from identifyi
 ![image](https://github.com/bptlab/TracEX/assets/105175491/9509a7f4-a513-4b95-a43d-00d9b879891d)
 
 # Patient Journey Generator Pipeline
-![generation](https://github.com/bptlab/TracEX/assets/73845255/7cd11d14-ed2b-45e9-9336-3f3b5e180a8f)
 
+![generation](https://github.com/bptlab/TracEX/assets/73845255/e9a6a869-926f-48dc-a71d-bfe9a4debea7)
+
+The Patient Journey Generation Pipeline is a framework for generating synthetic COVID-19 patient journeys. 
+
+## Persona Generation
+The pipeline randomizes key attributes to build a unique persona for each generated patient journey:
+
+- Sex: Male or female
+- Nationality: Randomly selected from a predefined list of countries
+- Key dates: Chosen to establish a timeline for the persona's journey
+
+These randomized elements are combined to produce a short biography of the persona, providing context for the patient journey.
+
+## Patient Journey Creation
+Using the crafted persona and biography as a foundation, the system then generates a synthetic patient journey specific to the COVID-19 pandemic. The journey incorporates the persona's attributes and follows a realistic disease progression and interaction with the healthcare system based on established models and data on COVID-19 cases.
+The generated patient journeys can be used for modeling, analysis, training, or other purposes where synthetic COVID-19 case data is required, while maintaining patient privacy.
 
 # Preprocessing Pipeline:
 Hier Preprocessing Text:
