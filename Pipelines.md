@@ -307,3 +307,37 @@ While having a Patient Journey which condition is having Covid-19.
 
 activity: `noticing fatigue and joint pains` would return `High Relevance` and activity: `painting a picture` would return `No Relevance` 
 
+The `__rate_timestamps_correctness` method evaluates the correctness of start and end timestamps for a given activity within a patient's journey. 
+
+```python
+def __rate_timestamps_correctness(
+    self, activity: str, start, end
+) -> Tuple[str, float]:
+    messages = Prompt.objects.get(name="METRIC_TIMESTAMP_MESSAGES").text
+    messages.append(
+        {
+            "role": "user",
+            "content": (
+                f"Text: {self.patient_journey}\nActivity: {activity}\n\
+                Start date: {start}\nEnd date: {end}\n"
+            ),
+        }
+    )
+
+    timestamp_correctness, linear_probability = u.query_gpt(
+        messages, return_linear_probability=True, top_logprobs=1
+    )
+
+    return timestamp_correctness, linear_probability
+```
+
+This method retrieves the activity, the timestamps and the entire patient journey. It then queries the GPT model for an evaluation, and returns the correctness assessment along with its probability. 
+
+For example:
+
+activity: `I went to the doctors on the 1st, January.`
+start date: `01/01/2024`
+end date:`01/01/2024`
+Patient journey: `I went to the doctors on the 1st, January. And he diagnosed me with Covid-19. `
+
+would return: `true, 1`
