@@ -244,7 +244,9 @@ def __extract_cohort_tags(patient_journey) -> Dict[str, str]:
     return cohort_data
 ```
 
-Example: Giving a Patient Journey. Our output could look like this: 
+Example: Giving a Patient Journey. 
+
+Our output could look like this: 
 
 `{'condition': 'Rheumatoid arthritis', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'Heart disease'}`
 
