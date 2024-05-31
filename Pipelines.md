@@ -33,8 +33,9 @@ The main steps of the pipeline include
 
 ## Module description
 
-Giving a Patient journey for example: I (30f) started noticing unusual fatigue, and joint pains in early Febuary 2023. I initially brushed it off as overwork since I always had something with my heart, However as the symptons persisted, I desided to see a doctor in Sevenoaks two weeks later. Blood tests were conducted and exactly one month after my initial visit, I was diagnosed with rhumatoid 
-arthritis. Following the diagnosis my treatment began on April, 13, focusing on managing the symptoms. A significant improvement was noted during a follow-up appoinment three months after the start of the treatment.
+Giving a Patient journey for example: 
+I (30f) started noticing unusual fatigue, and joint pain on 2023/02/01. I initially brushed it off as overwork since I always had something with my heart. However, as the symptoms persisted, I decided to see a doctor in Sevenoaks 2023/02/15. Blood tests were conducted and 2023/03/15, I was diagnosed with rheumatoid arthritis. Following the diagnosis my treatment began on 2023/04/13, focusing on managing the symptoms. A significant improvement was noted during a follow-up appointment 2023/07/13 of the treatment.
+
 
 
 Modul: extract cohort tags
