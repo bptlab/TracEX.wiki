@@ -37,8 +37,8 @@ Giving a Patient journey for example:
 I (30f) started noticing unusual fatigue, and joint pain on 2023/02/01. I initially brushed it off as overwork since I always had something with my heart. However, as the symptoms persisted, I decided to see a doctor in Sevenoaks 2023/02/15. Blood tests were conducted and 2023/03/15, I was diagnosed with rheumatoid arthritis. Following the diagnosis my treatment began on 2023/04/13, focusing on managing the symptoms. A significant improvement was noted during a follow-up appointment 2023/07/13 of the treatment.
 
 
-
-Modul: extract cohort tags
+---
+### Extract cohort tags
 
 File path: tracex_project/extraction/logic/modules/module_cohort_tagger.py
 Class: CohortTagger
@@ -80,7 +80,7 @@ If we could not find a cohort in the patient journey, we would `return none` in 
 
 ---
 
-Module: Extract activity labels
+### Extract activity labels
 File Path: tracex_project/extraction/logic/modules/module_activity_labeler.py
 
 Description: This module extracts activity labels from the data to identify specific activities within the event logs.
