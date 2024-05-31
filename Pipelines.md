@@ -33,7 +33,6 @@ The main steps of the pipeline include
 
 ## Module description
 
----
 ### Extract cohort tags
 
 File path: tracex_project/extraction/logic/modules/module_cohort_tagger.py
