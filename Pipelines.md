@@ -20,59 +20,20 @@ A stable internet connection, as prompts are sent to a language model (LLM)
 Hier Preprocessing Text:
 
 # Extraction Pipeline:
-Now that we have cleaned up our Patient Journey and can hopefully work with a better result, we move on to the Extraction Pipeline. 
 This pipeline is ultimately used to perform the extraction of the patient journey.
 
+![image](https://github.com/bptlab/TracEX/assets/105175491/e54b18d2-5fff-460d-964c-43e76f46ccf8)
+
+
 The main steps of the pipeline include
-1.	Extract cohort tags
-2.	Extract activity labels
-3.	Add start data, end dates, durations
-6.	Add event types
-7.	Add locations
-8.	Measure metrics
+1.	Extract activity labels
+2.	Add start data, end dates, durations
+3.	Add event types
+4.	Add locations
+
+These are colored orange in the diagram. We can also extract cohorts and measure metrics.
 
 ## Module description
-
-### Extract cohort tags
-
-File path: tracex_project/extraction/logic/modules/module_cohort_tagger.py
-
-Class: CohortTagger
-
-This is the module that extracts the cohort information from the patient journey.
-The cohort tags are condition, age, biological sex, origin and preexisting condition.
-
-Detailed functions:
-
-```python
-def __extract_cohort_tags(patient_journey) -> Dict[str, str]:
-    """Extracts information about condition, sex, age, origin and preexisting condition."""
-    cohort_data = {}
-    for message_list in Prompt.objects.get(name="COHORT_TAG_MESSAGES").text:
-        messages = message_list[1:]
-        messages.append(
-            {"role": "user", "content": patient_journey},
-        )
-        tag = u.query_gpt(messages)
-        cohort_data[message_list[0]] = tag
-
-    return cohort_data
-```
-
-Example: Giving a Patient Journey. Our output could look like this: 
-
-`{'condition': 'Rheumatoid arthritis', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'Heart disease'}`
-
-If we find nothing in a patient journey for a cohort, then we would populate this cohort with N/A. 
-A function with the name `__remove_placeholder` was written for this purpose. Assuming the above patient journey, we would not have found any pre-existing conditions in the text. 
-
-Then our output would look like this: 
-
-`{'condition': 'Rheumatoid arthritis', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'N/A'}`
-
-If we could not find a cohort in the patient journey, we would `return none` in this case.
-
----
 
 ### Extract activity labels
 File Path: tracex_project/extraction/logic/modules/module_activity_labeler.py
@@ -255,3 +216,43 @@ activity: `noting improvement during follow-up appointment` would return `Doctor
 
 ---
 
+We can also extract cohorts and measure metrics, but these modules do not return a data frame to continue the pipeline.
+
+### Extract cohort tags
+
+File path: tracex_project/extraction/logic/modules/module_cohort_tagger.py
+
+Class: CohortTagger
+
+This is the module that extracts the cohort information from the patient journey.
+The cohort tags are condition, age, biological sex, origin and preexisting condition.
+
+Detailed functions:
+
+```python
+def __extract_cohort_tags(patient_journey) -> Dict[str, str]:
+    """Extracts information about condition, sex, age, origin and preexisting condition."""
+    cohort_data = {}
+    for message_list in Prompt.objects.get(name="COHORT_TAG_MESSAGES").text:
+        messages = message_list[1:]
+        messages.append(
+            {"role": "user", "content": patient_journey},
+        )
+        tag = u.query_gpt(messages)
+        cohort_data[message_list[0]] = tag
+
+    return cohort_data
+```
+
+Example: Giving a Patient Journey. Our output could look like this: 
+
+`{'condition': 'Rheumatoid arthritis', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'Heart disease'}`
+
+If we find nothing in a patient journey for a cohort, then we would populate this cohort with N/A. 
+A function with the name `__remove_placeholder` was written for this purpose. Assuming the above patient journey, we would not have found any pre-existing conditions in the text. 
+
+Then our output would look like this: 
+
+`{'condition': 'Rheumatoid arthritis', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'N/A'}`
+
+If we could not find a cohort in the patient journey, we would `return none` in this case.
