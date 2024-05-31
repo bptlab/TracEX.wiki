@@ -215,7 +215,7 @@ For the activity `noticing fatigue and joint pains`, we would return `20230201T0
 
 The end date is also extracted using the same principle.
 
-The calculate_duration method is a static method that calculates the duration of an activity based on its start and end timestamps. It operates on a row from a DataFrame, which contains the timestamps for each activity.
+The calculate_duration method is a method that calculates the duration of an activity based on its start and end timestamps. It operates on a row from a DataFrame, which contains the timestamps for each activity.
 
 ```python
 @staticmethod
