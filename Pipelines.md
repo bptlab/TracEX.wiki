@@ -36,15 +36,14 @@ The main steps of the pipeline include
 ### Extract cohort tags
 
 File path: tracex_project/extraction/logic/modules/module_cohort_tagger.py
+
 Class: CohortTagger
 
 This is the module that extracts the cohort information from the patient journey.
 The cohort tags are condition, age, biological sex, origin and preexisting condition.
 
 Detailed functions:
-Function: extract_cohort_tags
 
-Implementation: 
 ```python
 def __extract_cohort_tags(patient_journey) -> Dict[str, str]:
     """Extracts information about condition, sex, age, origin and preexisting condition."""
@@ -77,6 +76,7 @@ If we could not find a cohort in the patient journey, we would `return none` in 
 
 ### Extract activity labels
 File Path: tracex_project/extraction/logic/modules/module_activity_labeler.py
+
 Class: ActivityLabeler
 
 This module extracts activity labels from the data to identify specific activities within the event logs. Returns the resulting DataFrame, which contains the extracted activity labels
