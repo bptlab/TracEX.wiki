@@ -91,8 +91,11 @@ We would transform the timestamp marked with $$$. This ensures that the model wo
 
 A further challenge in real-world patient journeys is that people also write timestamps in relation to other events.
 
-For example: `I went to the hospital on 2023/04/02. After 3 weeks, I finally could go home.` Since we want our extraction pipeline to have an easier time later on, it's better to transform these related timestamps as well. That is why we included prompts to calculate those timestamps.
-So our output after Calculate Timestamps would be `I went to the hospital on 2023/04/02. On the 2023/04/23, I finally could go home.`
+For example: `I went to the hospital on 2023/04/02. After 3 weeks, I finally could go home.` 
+
+Since we want our extraction pipeline to have an easier time later on, it's better to transform these related timestamps as well. That is why we included prompts to calculate those timestamps.
+
+So our output after Calculate Timestamps would be `I went to the hospital on 2023/04/02. And on the 2023/04/23, I finally could go home.`
 
 
 # Extraction Pipeline:
