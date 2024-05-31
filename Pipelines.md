@@ -174,12 +174,16 @@ It gets the provided Patient Journey (i.e. the data) as a list of the single sen
 The first step (`__number_patient_journey_sentences`) is to then number the sentences and concatenate them into one String again.
 This means for example the input 
 
-```["I felt sick.", "I went to the doctor's"]``` 
+```python
+["I felt sick.", "I went to the doctor's"]
+``` 
 
 gets returned as 
 
-```"1: I felt sick.
-2: I went to the doctor's."```
+```python
+"1: I felt sick.
+2: I went to the doctor's."
+```
 
 Afterwards, in `__extract_activities` this String of numbered Sentences is used for a query of the ChatGPT API to extract all for the disease relevant activities alongside the sentencenumber they are mentioned in.
 This should return various `activity #sentence_number` outputs, which we feed into a Pandas DataFrame.
