@@ -33,12 +33,12 @@ This pipeline is ultimately used to perform data cleaning, ensuring that the inp
 
 The steps in our preprocessor pipeline inlucding
 
-Check Spelling: Corrects spelling errors to ensure textual data is accurate.
-Check Punctuation: Ensures proper punctuation to improve the readability and structure of the text.
-Identify Timestamps: Detects and marks timestamps within the text for further processing.
-Transform Timestamps: Converts timestamps into a standardized format.
-Interpret Timestamps: Understands the context and significance of the timestamps.
-Calculate Timestamps: Computes relevant time-based metrics from the timestamps.
+1. **Check Spelling**: Corrects spelling errors to ensure textual data is accurate.
+2. **Check Punctuation**: Ensures proper punctuation to improve the readability and structure of the text.
+3. **Identify Timestamps**: Detects and marks timestamps within the text for further processing.
+4. **Transform Timestamps**: Converts timestamps into a standardized format.
+5. **Interpret Timestamps**: Understands the context and significance of the timestamps.
+6. **Calculate Timestamps**: Computes relevant time-based metrics from the timestamps.
 
 
 ### Preprocessing Patient Journey
