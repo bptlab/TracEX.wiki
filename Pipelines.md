@@ -214,7 +214,6 @@ We then use the snippet to query a GPT model, which processes the context and ex
 For example, for the given patient journey above:
 
 For the activity `noticing fatigue and joint pains`, we would return `20230201T0000`.
-
 The end date is also extracted using the same principle.
 
 The calculate_duration method is a method that calculates the duration of an activity based on its start and end timestamps. It operates on a row from a DataFrame, which contains the timestamps for each activity.
