@@ -24,7 +24,7 @@ These randomized elements are combined to produce a short biography of the perso
 
 ## Patient Journey Creation
 Using the crafted persona and biography as a foundation, the system then generates a synthetic patient journey specific to the COVID-19 pandemic. The journey incorporates the persona's attributes and follows a realistic disease progression and interaction with the healthcare system based on established models and data on COVID-19 cases.
-The generated patient journeys can be used for modeling, analysis, training, or other purposes where synthetic COVID-19 case data is required, while maintaining patient privacy.
+The generated patient journeys can be directly used as an input for the extraction pipeline.
 
 # Preprocessing Pipeline:
 Hier Preprocessing Text:
