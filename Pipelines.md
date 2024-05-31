@@ -335,12 +335,6 @@ This method retrieves the activity, the timestamps and the entire patient journe
 
 For example:
 
-activity: `I went to the doctors on the 1st, January.`
-
-start date: `01/01/2024`
-
-end date:`01/01/2024`
-
-Patient journey: `I went to the doctors on the 1st, January. And he diagnosed me with Covid-19. `
+activity: `I went to the doctors on the 1st, January.`, start date: `01/01/2024`, end date:`01/01/2024`, Patient journey: `I went to the doctors on the 1st, January. And he diagnosed me with Covid-19. `
 
 would return: `true, 1`
