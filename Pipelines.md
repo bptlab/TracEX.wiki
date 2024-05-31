@@ -1,5 +1,5 @@
 # Introduction
-This section describes the pipeline for extracting event logs. Furthermore, it explains the functionality of the individual modules within the pipeline. These modules are located in the `tracex_project/extraction/logic/modules` directory and are crucial for processing and analyzing the data.
+This section describes the pipeline from TracEX. Furthermore, it explains the functionality of the individual modules within the pipeline.
 
 The pipeline for extracting event logs consists of several steps, from identifying the data sources to saving the extracted data. This section provides a detailed and understandable description of the individual modules used to extract and process event logs. It includes an explanation of the functionality of each module and its use within the pipeline.
 
