@@ -23,7 +23,7 @@ The pipeline randomizes key attributes to build a unique persona for each genera
 These randomized elements are combined to produce a short biography of the persona, providing context for the patient journey.
 
 ## Patient Journey Creation
-Using the crafted persona and biography as a foundation, the system then generates a synthetic patient journey specific to the COVID-19 pandemic. The journey incorporates the persona's attributes and follows a realistic disease progression and interaction with the healthcare system based on established models and data on COVID-19 cases.
+Using the crafted persona and biography as a foundation, the system then generates a synthetic patient journey specific to the COVID-19 pandemic. The journey incorporates the persona's attributes and follows a COVID-19 disease progression and interaction with healthcare actors.
 The generated patient journeys can be directly used as an input for the extraction pipeline.
 
 # Preprocessing Pipeline:
