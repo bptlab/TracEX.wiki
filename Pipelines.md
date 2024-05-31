@@ -327,7 +327,7 @@ def __rate_timestamps_correctness(
     return timestamp_correctness, linear_probability
 ```
 
-This method retrieves the activity, the timestamps, and the entire patient journey. It then queries the GPT model for an evaluation and returns the correctness assessment along with its probability.
+This method retrieves the activity, the timestamps, and the entire patient journey. It then queries the GPT model for an evaluation and returns the correctness assessment (true or false) along with its probability how confident the modell is with the answer.
 
 For example:
 
