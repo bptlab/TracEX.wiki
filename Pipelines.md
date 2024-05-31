@@ -1,8 +1,7 @@
 # Introduction
-This section describes the pipeline for extracting event logs. Furthermore it describes the functionality of the individual modules within the pipeline for extracting event logs. These modules are located in the `tracex_project/extraction/logic/modules` directory and are crucial for processing and analyzing the data.
+This section describes the pipeline for extracting event logs. Furthermore, it explains the functionality of the individual modules within the pipeline. These modules are located in the `tracex_project/extraction/logic/modules` directory and are crucial for processing and analyzing the data.
 
-The pipeline for extracting event logs consists of several steps, from identifying the data sources to saving the extracted data. 
-This section provides a detailed and understandable description of the individual modules used to extract and process event logs. This includes a description of the functionality of each module and its use within the pipeline.
+The pipeline for extracting event logs consists of several steps, from identifying the data sources to saving the extracted data. This section provides a detailed and understandable description of the individual modules used to extract and process event logs. It includes an explanation of the functionality of each module and its use within the pipeline.
 
 # Overview
 
@@ -18,23 +17,22 @@ This pipeline is ultimately used to perform the extraction of the patient journe
 ![image](https://github.com/bptlab/TracEX/assets/105175491/e54b18d2-5fff-460d-964c-43e76f46ccf8)
 
 
-The main steps of the pipeline include
-1.	Extract activity labels
-2.	Add start data, end dates, durations
-3.	Add event types
-4.	Add locations
+The main steps of the pipeline include:
+1.	Extracting activity labels
+2.	Adding start dates, end dates, and durations
+3.	Adding event types
+4.	Adding locations
 
-These are colored orange in the diagram. We can also extract cohorts and measure metrics.
+These steps are colored orange in the diagram. Additionally, we can extract cohorts and measure metrics.
 
 ## Module description
 
 ### Extract activity labels
-File Path: tracex_project/extraction/logic/modules/module_activity_labeler.py
+File Path: `tracex_project/extraction/logic/modules/module_activity_labeler.py`
 
-Class: ActivityLabeler
+Class: `ActivityLabeler`
 
-This module extracts activity labels from the data to identify specific activities within the event logs. Returns the resulting DataFrame, which contains the extracted activity labels
-
+This module extracts activity labels from the data to identify specific activities within the event logs. It returns the resulting DataFrame, which contains the extracted activity labels.
 
 
 
@@ -46,7 +44,7 @@ File Path: tracex_project/extraction/logic/modules/module_time_extractor.py
 
 Class: TimeExtractor
 
-This is the module that extracts the time information from the patient journey. This includes start dates, end dates and durations. Returns the resulting DataFrame, which contains the extracted start, end and duration times in the right format.
+This module extracts time information from the patient journey, including start dates, end dates, and durations. It returns the resulting DataFrame, which contains the extracted start, end, and duration times in the correct format.
 
 Detailed Functions:
 
@@ -72,16 +70,15 @@ def __extract_start_date(self, row: pd.Series) -> str:
     return start
 ```
 
-The method determines the bounds of a text snippet surrounding the sentence of interest by using the sentence_id from the row and the total number of sentences in the patient's journey. With these bounds, it creates a snippet of text that includes relevant context around the activity.
+The method determines the bounds of a text snippet surrounding the sentence of interest by using the `sentence_id` from the row and the total number of sentences in the patient's journey. With these bounds, it creates a snippet of text that includes relevant context around the activity.
 
-We then use the snipped to query a GPT model, which processes the context and extracts the start date for the activity. Finally, the method returns the start date obtained from the GPT model.
+We then use the snippet to query a GPT model, which processes the context and extracts the start date for the activity. Finally, the method returns the start date obtained from the GPT model.
 
-For example for the giving Patient Journey above:
+For example, for the given patient journey above:
 
-activity: `noticing fatigue and joint pains`, we would `return 20230201T0000`.
+For the activity `noticing fatigue and joint pains`, we would return `20230201T0000`.
 
 The end date is also extracted using the same principle.
-
 
 The calculate_duration method is a static method that calculates the duration of an activity based on its start and end timestamps. It operates on a row from a DataFrame, which contains the timestamps for each activity.
 
@@ -243,10 +240,9 @@ Our output could look like this:
 
 `{'condition': 'Rheumatoid arthritis', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'Heart disease'}`
 
-If we find nothing in a patient journey for a cohort, then we would populate this cohort with N/A. 
-A function with the name `__remove_placeholder` was written for this purpose. Assuming the above patient journey, we would not have found any pre-existing conditions in the text. 
+If we find nothing in a patient journey for a cohort, we would populate this cohort with `N/A`. A function named `__remove_placeholder` was written for this purpose. Assuming the above patient journey, we would not have found any pre-existing conditions in the text.
 
-Then our output would look like this: 
+Then our output would look like this:
 
 `{'condition': 'Rheumatoid arthritis', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'N/A'}`
 
@@ -299,11 +295,11 @@ Detailed functions:
 
         return category
    ```
-The `__rate_activity_relevance` method is a static method designed to rate the relevance of a given activity in the context of a specified condition. It assigns a relevance category based on the response from a GPT model. The method begins by defining a dictionary that maps relevance categories to numerical values. The method then initializes the category as "No Relevance" and checks the response to see if any predefined relevance categories are mentioned. If a category is found in the response, it is assigned as the relevance category.
+The `__rate_activity_relevance` method is a static method designed to rate the relevance of a given activity in the context of a specified condition. It assigns a relevance category based on the response from a GPT model. The method begins by defining a dictionary that maps relevance categories to numerical values. It then initializes the category as "No Relevance" and checks the response to see if any predefined relevance categories are mentioned. If a category is found in the response, it is assigned as the relevance category.
 
 For example:
 
-While having a Patient Journey which condition is having Covid-19.
+While examining a patient journey where the condition is having Covid-19.
 
 activity: `noticing fatigue and joint pains` would return `High Relevance` and activity: `painting a picture` would return `No Relevance` 
 
@@ -331,10 +327,13 @@ def __rate_timestamps_correctness(
     return timestamp_correctness, linear_probability
 ```
 
-This method retrieves the activity, the timestamps and the entire patient journey. It then queries the GPT model for an evaluation, and returns the correctness assessment along with its probability. 
+This method retrieves the activity, the timestamps, and the entire patient journey. It then queries the GPT model for an evaluation and returns the correctness assessment along with its probability.
 
 For example:
 
-activity: `I went to the doctors on the 1st, January.`, start date: `01/01/2024`, end date:`01/01/2024`, Patient journey: `I went to the doctors on the 1st, January. And he diagnosed me with Covid-19. `
+- **Activity:** `I went to the doctor on the 1st of January.`
+- **Start date:** `01/01/2024`
+- **End date:** `01/01/2024`
+- **Patient journey:** `I went to the doctor on the 1st of January. And he diagnosed me with Covid-19.`
 
-would return: `true, 1`
+This would return: `true, 1`
