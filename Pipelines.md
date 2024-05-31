@@ -27,7 +27,77 @@ Using the crafted persona and biography as a foundation, the system then generat
 The generated patient journeys can be directly used as an input for the extraction pipeline.
 
 # Preprocessing Pipeline:
-Hier Preprocessing Text:
+This pipeline is ultimately used to perform data cleaning, ensuring that the input data is accurate, consistent, and well-structured, which is crucial for reliable downstream analysis and processing.
+
+The steps in our preprocessor pipeline inlucding
+
+Check Spelling: Corrects spelling errors to ensure textual data is accurate.
+Check Punctuation: Ensures proper punctuation to improve the readability and structure of the text.
+Identify Timestamps: Detects and marks timestamps within the text for further processing.
+Transform Timestamps: Converts timestamps into a standardized format.
+Interpret Timestamps: Understands the context and significance of the timestamps.
+Calculate Timestamps: Computes relevant time-based metrics from the timestamps.
+
+
+### Preprocessing Patient Journey
+
+File Path: tracex_project/extraction/logic/modules/module_patient_journey_preprocessor.py
+
+Class: Preprocessor
+
+This class provides functions for preprocessing the patient input to enhance data quality and interpretability.
+We do preprocessing step with queries to gpt.
+
+These steps include spellcheck, punctuation correction, and various time-related identifications and adjustments. Each step is applied by calling the private method __apply_preprocessing_step
+
+#### `__apply_preprocessing_step` Method
+```python
+@staticmethod
+def __apply_preprocessing_step(text: str, prompt_name: str) -> str:
+    """Applies a preprocessing step based on the step name."""
+    messages = Prompt.objects.get(name=f"PREPROCESSING_{prompt_name}").text
+    new_user_message = {"role": "user", "content": text}
+    messages.append(new_user_message)
+    preprocessed_text = u.query_gpt(messages)
+
+    return preprocessed_text
+```
+
+For example giving the Patient Journey
+
+`I (30f) started noticing unusual fatigue, and joint pains in early Febuary 2023. I initially brushed it off as overwork since I always had something with my heart, However as the symptons persisted, I desided to see a doctor in Sevenoaks two weeks later. Blood tests were conducted and exactly one month after my initial visit, I was diagnosed with rhumatoid arthritis. Following the diagnosis my treatment began on April, 13, focusing on managing the symptoms. A significant improvement was noted during a follow-up appoinment three months after the start of the treatment.`
+
+The original patient journey is often filled with grammar and spelling errors and difficult-to-read timestamps, making it much harder for the LLM to understand. By transforming the patient journey using GPT, we obtain a preprocessed version that is easier to read and more suitable for extracting the event log with our extraction pipeline.
+
+Checking for spelling and punctuation is just a query to the GPT model; however, dealing with timestamps is a bigger challenge.
+
+Our Patient Journey after the spelling and checking would look like this:
+
+`I (30f) started noticing unusual fatigue, and joint pain in early February 2023. I initially brushed it off as overwork since I always had something with my heart, However as the symptoms persisted, I decided to see a doctor in Sevenoaks two weeks later. Blood tests were conducted and exactly one month after my initial visit, I was diagnosed with rheumatoid arthritis. Following the diagnosis my treatment began on April, 13, focusing on managing the symptoms. A significant improvement was noted during a follow-up appointment three months after the start of the treatment.`
+
+However, to transform certain timestamps, for example, changing 
+
+`I (30f) started noticing unusual fatigue and joint pain in early February 2023` 
+
+to 
+
+`I (30f) started noticing unusual fatigue and joint pain on 2023/02/01.` we use several steps performed one after another.
+
+First, we need to identify the timestamps in the patient journey and mark them for further transformation. We are doing this because GPT, as of now (2024/05/31), is better at performing one step at a time. 
+
+For e.g. 
+
+`I (30f) started noticing unusual fatigue, and joint pain $$$in early February 2023$$$.`
+
+We would transform the timestamp marked with $$$. This ensures that the model works more efficiently because we have divided the steps.
+
+So that we would get `I (30f) started noticing unusual fatigue and joint pain on 2023/02/01.`
+
+A further challenge in real-world patient journeys is that people also write timestamps in relation to other events.
+
+For example: `I went to the hospital on 2023/04/02. After 3 weeks, I finally could go home.` Since we want our extraction pipeline to have an easier time later on, it's better to transform these related timestamps as well. That is why we included prompts to calculate those timestamps.
+So our output after Calculate Timestamps would be `I went to the hospital on 2023/04/02. On the 2023/04/23, I finally could go home.`
+
 
 # Extraction Pipeline:
 This pipeline is ultimately used to perform the extraction of the patient journey.
