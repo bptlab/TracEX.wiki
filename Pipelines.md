@@ -146,6 +146,8 @@ def __extract_cohort_tags(patient_journey) -> Dict[str, str]:
     return cohort_data
 ```
 
+This method queries the GPT model and asks for the cohorts. We then return a dictionary with all the cohorts.
+
 Example: Giving a Patient Journey. 
 
 Our output could look like this: 
