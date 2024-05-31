@@ -169,8 +169,22 @@ File Path: `tracex_project/extraction/logic/modules/module_activity_labeler.py`
 
 Class: `ActivityLabeler`
 
-This module extracts activity labels from the data to identify specific activities within the event logs. It returns the resulting DataFrame, which contains the extracted activity labels.
+This module extracts activity labels from the data to identify specific activities within the event logs. 
+It gets the provided Patient Journey (i.e. the data) as a list of the single sentences.
+The first step (`__number_patient_journey_sentences`) is to then number the sentences and concatenate them into one String again.
+This means for example the input 
 
+```["I felt sick.", "I went to the doctor's"]``` 
+
+gets returned as 
+
+```"1: I felt sick.
+2: I went to the doctor's."```
+
+Afterwards, in `__extract_activities` this String of numbered Sentences is used for a query of the ChatGPT API to extract all for the disease relevant activities alongside the sentencenumber they are mentioned in.
+This should return various `activity #sentence_number` outputs, which we feed into a Pandas DataFrame.
+
+Lastly, the output is split into the activity and the sentence_id and the function as well as the module returns a DataFrame with two columns: `activity` and `sentence_id`.
 
 
 ---
