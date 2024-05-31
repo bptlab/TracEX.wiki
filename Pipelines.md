@@ -48,7 +48,7 @@ File Path: tracex_project/extraction/logic/modules/module_patient_journey_prepro
 Class: Preprocessor
 
 This class provides functions for preprocessing the patient input to enhance data quality and interpretability.
-We do preprocessing step with queries to gpt.
+We do each preprocessing step with queries to gpt.
 
 These steps include spellcheck, punctuation correction, and various time-related identifications and adjustments. Each step is applied by calling the private method __apply_preprocessing_step
 
@@ -108,12 +108,15 @@ This pipeline is ultimately used to perform the extraction of the patient journe
 
 
 The main steps of the pipeline include:
+1.      Extracting cohort information
 1.	Extracting activity labels
-2.	Adding start dates, end dates, and durations
-3.	Adding event types
-4.	Adding locations
+2.	Adding start dates, end dates, and durations (optional)
+3.	Adding event types (optional)
+4.	Adding locations (optional)
 
-Additionally, we can extract cohorts and measure metrics.
+Additionally, we can also measure metrics.
+
+If we for example don't choose to extract the timestamps, they would be filled with `N/A` in the event log.
 
 ## Module description
 
