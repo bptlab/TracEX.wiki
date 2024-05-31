@@ -33,10 +33,6 @@ The main steps of the pipeline include
 
 ## Module description
 
-Giving a Patient journey for example: 
-I (30f) started noticing unusual fatigue, and joint pain on 2023/02/01. I initially brushed it off as overwork since I always had something with my heart. However, as the symptoms persisted, I decided to see a doctor in Sevenoaks 2023/02/15. Blood tests were conducted and 2023/03/15, I was diagnosed with rheumatoid arthritis. Following the diagnosis my treatment began on 2023/04/13, focusing on managing the symptoms. A significant improvement was noted during a follow-up appointment 2023/07/13 of the treatment.
-
-
 ---
 ### Extract cohort tags
 
@@ -65,7 +61,7 @@ def __extract_cohort_tags(patient_journey) -> Dict[str, str]:
     return cohort_data
 ```
 
-Example: Giving our pj. Our output would look like this: 
+Example: Giving a Patient Journey. Our output could look like this: 
 
 `{'condition': 'Rheumatoid arthritis', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'Heart disease'}`
 
@@ -82,8 +78,12 @@ If we could not find a cohort in the patient journey, we would `return none` in 
 
 ### Extract activity labels
 File Path: tracex_project/extraction/logic/modules/module_activity_labeler.py
+Class: ActivityLabeler
 
-Description: This module extracts activity labels from the data to identify specific activities within the event logs.
+This module extracts activity labels from the data to identify specific activities within the event logs. Returns the resulting DataFrame, which contains the extracted activity labels
+
+
+
 
 ---
 
@@ -93,7 +93,7 @@ File Path: tracex_project/extraction/logic/modules/module_time_extractor.py
 
 Class: TimeExtractor
 
-This is the module that extracts the time information from the patient journey. This includes start dates, end dates and durations. After extraction we would return a dataframe including the extracted times.
+This is the module that extracts the time information from the patient journey. This includes start dates, end dates and durations. Returns the resulting DataFrame, which contains the extracted start, end and duration times in the right format.
 
 Detailed Functions:
 
@@ -125,7 +125,7 @@ We then use the snipped we query a GPT model, which processes the context and ex
 
 For example for the giving Patient Journey above:
 
-`activity: noticing fatigue and joint pains`, we would `return 20230201T0000`
+activity: `noticing fatigue and joint pains`, we would `return 20230201T0000`.
 
 The end date is also extracted using the same principle.
 
@@ -235,6 +235,8 @@ Class: LocationExtractor
 
 This is the module that extracts the location information from the patient journey to each activity.
 This means all activities are classified to the given locations "Home", "Hospital", "Doctors". After extraction we would return a dataframe with extracted locations.
+
+Detailed Functions:
 
 ```python
 def __classify_location(activity_label: str) -> str:
