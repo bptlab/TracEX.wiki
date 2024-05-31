@@ -198,7 +198,7 @@ In summary, the `__post_processing` method systematically ensures that all times
 
 File Path: tracex_project/extraction/logic/modules/module_event_type_classifier.py
 
-Class:EventTypeClassifier
+Class: EventTypeClassifier
 
 This module classifies the event types of the activities. The given event types are 'Symptom Onset',
     'Symptom Offset', 'Diagnosis', 'Doctor visit', 'Treatment', 'Hospital admission', 'Hospital discharge',
@@ -223,7 +223,7 @@ The `__classify_event_type` method retrieves a message template, appends the act
 
 For example:
 
-activity: `noticing fatigue and joint pains` would `return Symptom Onset`, which we would use to enrich our dataframe.
+activity: `noticing fatigue and joint pains` would return `Symptom Onset`, which we would use to enrich our dataframe.
 
 ---
 ### Add locations
@@ -251,7 +251,7 @@ The __classify_location method retrieves a message template, appends the activit
 
 For example:
 
-activity: `noting improvement during follow-up appointment` would `return Doctors`, which we would use to enrich our dataframe.
+activity: `noting improvement during follow-up appointment` would return `Doctors`, which we would use to enrich our dataframe.
 
 ---
 
