@@ -30,6 +30,48 @@ Additionally, we can extract cohorts and measure metrics.
 
 ## Module description
 
+### Extract cohort tags
+
+File path: tracex_project/extraction/logic/modules/module_cohort_tagger.py
+
+Class: CohortTagger
+
+This is the module that extracts the cohort information from the patient journey.
+The cohort tags are condition, age, biological sex, origin and preexisting condition.
+
+Detailed functions:
+
+```python
+def __extract_cohort_tags(patient_journey) -> Dict[str, str]:
+    """Extracts information about condition, sex, age, origin and preexisting condition."""
+    cohort_data = {}
+    for message_list in Prompt.objects.get(name="COHORT_TAG_MESSAGES").text:
+        messages = message_list[1:]
+        messages.append(
+            {"role": "user", "content": patient_journey},
+        )
+        tag = u.query_gpt(messages)
+        cohort_data[message_list[0]] = tag
+
+    return cohort_data
+```
+
+Example: Giving a Patient Journey. 
+
+Our output could look like this: 
+
+`{'condition': 'Rheumatoid arthritis', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'Heart disease'}`
+
+If we find nothing in a patient journey for a cohort, we would populate this cohort with `N/A`. A function named `__remove_placeholder` was written for this purpose. Assuming the above patient journey, we would not have found any pre-existing conditions in the text.
+
+Then our output would look like this:
+
+`{'condition': 'Rheumatoid arthritis', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'N/A'}`
+
+If we could not find a cohort in the patient journey, we would `return none` in this case.
+
+---
+
 ### Extract activity labels
 File Path: `tracex_project/extraction/logic/modules/module_activity_labeler.py`
 
@@ -209,49 +251,7 @@ activity: `noting improvement during follow-up appointment` would return `Doctor
 
 ---
 
-We can also extract cohorts and measure metrics, but these modules do not return a data frame to continue the pipeline.
-
-### Extract cohort tags
-
-File path: tracex_project/extraction/logic/modules/module_cohort_tagger.py
-
-Class: CohortTagger
-
-This is the module that extracts the cohort information from the patient journey.
-The cohort tags are condition, age, biological sex, origin and preexisting condition.
-
-Detailed functions:
-
-```python
-def __extract_cohort_tags(patient_journey) -> Dict[str, str]:
-    """Extracts information about condition, sex, age, origin and preexisting condition."""
-    cohort_data = {}
-    for message_list in Prompt.objects.get(name="COHORT_TAG_MESSAGES").text:
-        messages = message_list[1:]
-        messages.append(
-            {"role": "user", "content": patient_journey},
-        )
-        tag = u.query_gpt(messages)
-        cohort_data[message_list[0]] = tag
-
-    return cohort_data
-```
-
-Example: Giving a Patient Journey. 
-
-Our output could look like this: 
-
-`{'condition': 'Rheumatoid arthritis', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'Heart disease'}`
-
-If we find nothing in a patient journey for a cohort, we would populate this cohort with `N/A`. A function named `__remove_placeholder` was written for this purpose. Assuming the above patient journey, we would not have found any pre-existing conditions in the text.
-
-Then our output would look like this:
-
-`{'condition': 'Rheumatoid arthritis', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'N/A'}`
-
-If we could not find a cohort in the patient journey, we would `return none` in this case.
-
----
+We can also measure metrics, but this modul do not return a data frame.
 
 ### Measure metrics
 
