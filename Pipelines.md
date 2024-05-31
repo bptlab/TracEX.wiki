@@ -14,7 +14,7 @@ Hier Preprocessing Text:
 # Extraction Pipeline:
 This pipeline is ultimately used to perform the extraction of the patient journey.
 
-![image](https://github.com/bptlab/TracEX/assets/105175491/e54b18d2-5fff-460d-964c-43e76f46ccf8)
+![image](https://github.com/bptlab/TracEX/assets/105175491/77e7009a-e6bc-4477-a9af-0d31580c5b36)
 
 
 The main steps of the pipeline include:
