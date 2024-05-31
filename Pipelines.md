@@ -67,6 +67,7 @@ For example giving the Patient Journey
 
 `I (30f) started noticing unusual fatigue, and joint pains in early Febuary 2023. I initially brushed it off as overwork since I always had something with my heart, However as the symptons persisted, I desided to see a doctor in Sevenoaks two weeks later. Blood tests were conducted and exactly one month after my initial visit, I was diagnosed with rhumatoid arthritis. Following the diagnosis my treatment began on April, 13, focusing on managing the symptoms. A significant improvement was noted during a follow-up appoinment three months after the start of the treatment.`
 
+
 The original patient journey is often filled with grammar and spelling errors and difficult-to-read timestamps, making it much harder for the LLM to understand. By transforming the patient journey using GPT, we obtain a preprocessed version that is easier to read and more suitable for extracting the event log with our extraction pipeline.
 
 Checking for spelling and punctuation is just a query to the GPT model; however, dealing with timestamps is a bigger challenge.
@@ -75,23 +76,18 @@ Our Patient Journey after the spelling and checking would look like this:
 
 `I (30f) started noticing unusual fatigue, and joint pain in early February 2023. I initially brushed it off as overwork since I always had something with my heart, However as the symptoms persisted, I decided to see a doctor in Sevenoaks two weeks later. Blood tests were conducted and exactly one month after my initial visit, I was diagnosed with rheumatoid arthritis. Following the diagnosis my treatment began on April, 13, focusing on managing the symptoms. A significant improvement was noted during a follow-up appointment three months after the start of the treatment.`
 
+
 However, to transform certain timestamps, for example, changing 
 
-`I (30f) started noticing unusual fatigue and joint pain in early February 2023` 
+`I (30f) started noticing unusual fatigue and joint pain in early February 2023` to `I (30f) started noticing unusual fatigue and joint pain on 2023/02/01.` we use several steps performed one after another.
 
-to 
-
-`I (30f) started noticing unusual fatigue and joint pain on 2023/02/01.` we use several steps performed one after another.
-
-First, we need to identify the timestamps in the patient journey and mark them for further transformation. We are doing this because GPT, as of now (2024/05/31), is better at performing one step at a time. 
+We need to identify the timestamps in the patient journey and mark them for further transformation. We are doing this because GPT, as of now (2024/05/31), is better at performing one step at a time. 
 
 For e.g. 
 
 `I (30f) started noticing unusual fatigue, and joint pain $$$in early February 2023$$$.`
 
-We would transform the timestamp marked with $$$. This ensures that the model works more efficiently because we have divided the steps.
-
-So that we would get `I (30f) started noticing unusual fatigue and joint pain on 2023/02/01.`
+We would transform the timestamp marked with $$$. This ensures that the model works more efficiently because we have divided the steps. So that we would get `I (30f) started noticing unusual fatigue and joint pain on 2023/02/01.`
 
 A further challenge in real-world patient journeys is that people also write timestamps in relation to other events.
 
