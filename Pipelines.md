@@ -303,7 +303,7 @@ The `__rate_activity_relevance` method is a static method designed to rate the r
 
 For example:
 
-While having a Patient Journey which is condition is having Covid-19.
+While having a Patient Journey which condition is having Covid-19.
 
 activity: `noticing fatigue and joint pains` would return `High Relevance` and activity: `painting a picture` would return `No Relevance` 
 
