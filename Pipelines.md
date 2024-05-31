@@ -23,7 +23,7 @@ The main steps of the pipeline include:
 3.	Adding event types
 4.	Adding locations
 
-These steps are colored orange in the diagram. Additionally, we can extract cohorts and measure metrics.
+Additionally, we can extract cohorts and measure metrics.
 
 ## Module description
 
