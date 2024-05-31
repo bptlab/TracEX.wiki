@@ -93,7 +93,7 @@ File Path: tracex_project/extraction/logic/modules/module_time_extractor.py
 
 Class: TimeExtractor
 
-This is the module that extracts the time information from the patient journey. This includes start dates, end dates and durations.
+This is the module that extracts the time information from the patient journey. This includes start dates, end dates and durations. After extraction we would return a dataframe including the extracted times.
 
 Detailed Functions:
 
@@ -123,16 +123,9 @@ The method determines the bounds of a text snippet surrounding the sentence of i
 
 We then use the snipped we query a GPT model, which processes the context and extracts the start date for the activity. Finally, the method returns the start date obtained from the GPT model.
 
-For example for the giving pj above we would:
+For example for the giving Patient Journey above:
 
-```
-
-activity       noticing fatigue and joint pains
-sentence_id                                   0
-
-```
-
-we would `return 20230201T0000`
+`activity: noticing fatigue and joint pains`, we would `return 20230201T0000`
 
 The end date is also extracted using the same principle.
 
@@ -206,12 +199,13 @@ In summary, the `__post_processing` method systematically ensures that all times
 
 File Path: tracex_project/extraction/logic/modules/module_event_type_classifier.py
 
-Class:"EventTypeClassifier
+Class:EventTypeClassifier
 
 This module classifies the event types of the activities. The given event types are 'Symptom Onset',
     'Symptom Offset', 'Diagnosis', 'Doctor visit', 'Treatment', 'Hospital admission', 'Hospital discharge',
     'Medication', 'Lifestyle Change' and 'Feelings'. This is done so that we can extract a standardized set of event
     types from the patient journey. This is necessary for the application of process mining algorithms.
+After extraction we would return a dataframe with extracted event types.
 
 
 Detailed Functions:
@@ -230,15 +224,7 @@ The `__classify_event_type` method retrieves a message template, appends the act
 
 For example:
 
-```
-activity              noticing fatigue and joint pains
-sentence_id                                          0
-time:timestamp                     2023-02-01 00:00:00
-time:end_timestamp                 2023-03-15 00:00:00
-
-```
-
-would `return Symptom Onset`
+activity: `noticing fatigue and joint pains` would `return Symptom Onset`, which we would use to enrich our dataframe.
 
 ---
 ### Add locations
@@ -248,4 +234,23 @@ File Path: tracex_project/extraction/logic/modules/module_event_type_classifier.
 Class: LocationExtractor
 
 This is the module that extracts the location information from the patient journey to each activity.
-This means all activities are classified to the given locations "Home", "Hospital", "Doctors".
+This means all activities are classified to the given locations "Home", "Hospital", "Doctors". After extraction we would return a dataframe with extracted locations.
+
+```python
+def __classify_location(activity_label: str) -> str:
+    """Classify the location for a given activity."""
+    messages = Prompt.objects.get(name="LOCATION_MESSAGES").text
+    messages.append({"role": "user", "content": activity_label})
+    location = u.query_gpt(messages)
+
+    return location
+```
+
+The __classify_location method retrieves a message template, appends the activity label to be classified, queries the GPT model to determine the location, and returns the classification. This process ensures accurate and efficient classification of locations based on activity labels.
+
+For example:
+
+activity: `noting improvement during follow-up appointment` would `return Doctors`, which we would use to enrich our dataframe.
+
+---
+
