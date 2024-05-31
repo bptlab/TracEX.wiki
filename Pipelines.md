@@ -337,6 +337,6 @@ For example:
 - **Activity:** `I went to the doctor on the 1st of January.`
 - **Start date:** `01/01/2024`
 - **End date:** `01/01/2024`
-- **Patient journey:** `I went to the doctor on the 1st of January. And he diagnosed me with Covid-19.`
+- **Patient journey:** `I went to the doctor on the 1st of January. And was diagnosed me with Covid-19.`
 
 This would return: `true, 1`
