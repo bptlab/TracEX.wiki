@@ -121,7 +121,7 @@ def __extract_start_date(self, row: pd.Series) -> str:
 
 The method determines the bounds of a text snippet surrounding the sentence of interest by using the sentence_id from the row and the total number of sentences in the patient's journey. With these bounds, it creates a snippet of text that includes relevant context around the activity.
 
-We then use the snipped we query a GPT model, which processes the context and extracts the start date for the activity. Finally, the method returns the start date obtained from the GPT model.
+We then use the snipped to query a GPT model, which processes the context and extracts the start date for the activity. Finally, the method returns the start date obtained from the GPT model.
 
 For example for the giving Patient Journey above:
 
