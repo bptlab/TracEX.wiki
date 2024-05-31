@@ -6,14 +6,7 @@ This section provides a detailed and understandable description of the individua
 
 # Overview
 
-An overview of the individual steps is provided below: BPMN.DIA
-
-# Requirements
-Before getting started with the pipeline, make sure that the following conditions are met:
-
-Installed software and libraries for data processing (Verweiß auf Setup)
-A patient journey that we need to extract the event log (e.g. patientjourney.txt)
-A stable internet connection, as prompts are sent to a language model (LLM)
+![image](https://github.com/bptlab/TracEX/assets/105175491/fb08be17-9d24-42e6-8c49-76271fff3729)
 
 
 # Preprocessing Pipeline:
@@ -258,3 +251,59 @@ Then our output would look like this:
 `{'condition': 'Rheumatoid arthritis', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'N/A'}`
 
 If we could not find a cohort in the patient journey, we would `return none` in this case.
+
+---
+
+### Measure metrics
+
+File path: tracex_project/extraction/logic/modules/module_metrics_analyzer.py
+
+Class: MetricsAnalyzer
+
+This is the module that runs metrics on the pipelines output.
+The specified metrics currently used are:
+    - relevance of event information
+    - correctness of timestamps
+
+Detailed functions:
+
+   ```python
+    @staticmethod
+    def __rate_activity_relevance(activity: str, condition: str | None) -> str:
+        category_mapping = {
+            "No Relevance": 0,
+            "Low Relevance": 1,
+            "Moderate Relevance": 2,
+            "High Relevance": 3,
+        }
+
+        messages = Prompt.objects.get(name="METRIC_ACTIVITY_MESSAGES").text
+        if condition is not None:
+            messages.append(
+                {
+                    "role": "user",
+                    "content": activity
+                    + "\n\nRate the activity relevance in the context of the course of disease: "
+                    + condition,
+                }
+            )
+        else:
+            messages.append({"role": "user", "content": activity})
+
+        response = u.query_gpt(messages)
+        category = "No Relevance"  # By default, an activity is not relevant.
+        for key in category_mapping:
+            if key in response:
+                category = key
+                break
+
+        return category
+   ```
+The `__rate_activity_relevance` method is a static method designed to rate the relevance of a given activity in the context of a specified condition. It assigns a relevance category based on the response from a GPT model. The method begins by defining a dictionary that maps relevance categories to numerical values. The method then initializes the category as "No Relevance" and checks the response to see if any predefined relevance categories are mentioned. If a category is found in the response, it is assigned as the relevance category.
+
+For example:
+
+While having a Patient Journey which is condition is having Covid-19.
+
+activity: `noticing fatigue and joint pains` would return `High Relevance` and activity: `painting a picture` would return `No Relevance` 
+
