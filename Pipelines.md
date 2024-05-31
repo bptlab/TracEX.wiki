@@ -26,9 +26,7 @@ This pipeline is ultimately used to perform the extraction of the patient journe
 The main steps of the pipeline include
 1.	Extract cohort tags
 2.	Extract activity labels
-3.	Add start data
-4.	Add end dates
-5.	Add durations
+3.	Add start data, end dates, durations
 6.	Add event types
 7.	Add locations
 8.	Measure metrics
@@ -39,14 +37,15 @@ Giving a Patient journey for example: I (30f) started noticing unusual fatigue, 
 arthritis. Following the diagnosis my treatment began on April, 13, focusing on managing the symptoms. A significant improvement was noted during a follow-up appoinment three months after the start of the treatment.
 
 
-### Modul: extract cohort tags
+Modul: extract cohort tags
 
 File path: tracex_project/extraction/logic/modules/module_cohort_tagger.py
+Class: CohortTagger
 
-The module extracts cohort tags from the pre-processed texts to divide the data into specific groups. Information on gender, age, origin, condition and existing conditions is extracted from the patient journey using prompts to an LLM.
-### Functionality: Identification and extraction of cohort tags, Classification of data based on the extracted tags
+This is the module that extracts the cohort information from the patient journey.
+The cohort tags are condition, age, biological sex, origin and preexisting condition.
 
-### Detailed functions:
+Detailed functions:
 Function: extract_cohort_tags
 
 Implementation: 
@@ -80,7 +79,7 @@ If we could not find a cohort in the patient journey, we would `return none` in 
 
 ---
 
-### Module: Extract activity labels
+Module: Extract activity labels
 File Path: tracex_project/extraction/logic/modules/module_activity_labeler.py
 
 Description: This module extracts activity labels from the data to identify specific activities within the event logs.
@@ -91,9 +90,9 @@ Description: This module extracts activity labels from the data to identify spec
 
 File Path: tracex_project/extraction/logic/modules/module_time_extractor.py
 
-This module handles the extraction of start dates, end dates, and durations for activities within the patient journey.
+Class: TimeExtractor
 
-Functionality: Extraction of start dates for activities, Extraction of end dates for activities, Calculation of activity durations
+This is the module that extracts the time information from the patient journey. This includes start dates, end dates and durations.
 
 Detailed Functions:
 
@@ -137,7 +136,7 @@ we would `return 20230201T0000`
 The end date is also extracted using the same principle.
 
 
-The __calculate_duration method is a static method in the TimeExtractor class that calculates the duration of an activity based on its start and end timestamps. It operates on a row from a DataFrame, which contains the timestamps for each activity.
+The calculate_duration method is a static method that calculates the duration of an activity based on its start and end timestamps. It operates on a row from a DataFrame, which contains the timestamps for each activity.
 
 ```python
 @staticmethod
@@ -200,3 +199,49 @@ The method defines several helper functions to carry out specific tasks:
 In summary, the `__post_processing` method systematically ensures that all timestamps in the DataFrame are correctly formatted, default values are set where necessary, and any remaining missing values are filled, resulting in a complete and consistent dataset.
 
 
+---
+
+### Add event types
+
+File Path: tracex_project/extraction/logic/modules/module_event_type_classifier.py
+
+Class:"EventTypeClassifier
+
+This module classifies the event types of the activities. The given event types are 'Symptom Onset',
+    'Symptom Offset', 'Diagnosis', 'Doctor visit', 'Treatment', 'Hospital admission', 'Hospital discharge',
+    'Medication', 'Lifestyle Change' and 'Feelings'. This is done so that we can extract a standardized set of event
+    types from the patient journey. This is necessary for the application of process mining algorithms.
+
+
+Detailed Functions:
+
+```python
+def __classify_event_type(activity_label):
+    """Classify the event type for a given activity."""
+    messages = Prompt.objects.get(name="EVENT_TYPE_MESSAGES").text
+    messages.append({"role": "user", "content": activity_label})
+    event_type = u.query_gpt(messages)
+
+    return event_type
+```
+
+The `__classify_event_type` method retrieves a message template, appends the activity label to be classified, queries the GPT model to determine the event type, and returns the classification.
+
+For example:
+
+```
+activity              noticing fatigue and joint pains
+sentence_id                                          0
+time:timestamp                     2023-02-01 00:00:00
+time:end_timestamp                 2023-03-15 00:00:00
+
+```
+
+would `return Symptom Onset`
+
+---
+
+
+File Path: tracex_project/extraction/logic/modules/module_event_type_classifier.py
+
+Class:"EventTypeClassifier
