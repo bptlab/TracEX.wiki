@@ -216,6 +216,9 @@ For example, for the given patient journey above:
 For the activity `noticing fatigue and joint pains`, we would return `20230201T0000`.
 The end date is also extracted using the same principle.
 
+
+***
+
 The calculate_duration method is a method that calculates the duration of an activity based on its start and end timestamps. It operates on a row from a DataFrame, which contains the timestamps for each activity.
 
 ```python
@@ -236,6 +239,7 @@ Next, the method converts this duration into total seconds and uses the divmod f
 Finally, the method returns the duration formatted as a string in the "HH:MM
 " format, ensuring that each unit is always represented by two digits for consistency and readability.
 
+***
 
 The `__post_processing` method is designed to clean and fill missing values in the timestamps within a DataFrame. This method ensures that all date columns are properly formatted and any gaps in the data are handled appropriately.
 
