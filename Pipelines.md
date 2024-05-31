@@ -26,6 +26,10 @@ These randomized elements are combined to produce a short biography of the perso
 Using the crafted persona and biography as a foundation, the system then generates a synthetic patient journey specific to the COVID-19 pandemic. The journey incorporates the persona's attributes and follows a COVID-19 disease progression and interaction with healthcare actors.
 The generated patient journeys can be directly used as an input for the extraction pipeline.
 
+## Example: Generated Patient Journey 
+<img width="578" alt="image" src="https://github.com/bptlab/TracEX/assets/73845255/a8fbb79b-aad3-4e75-8034-43855bae097e">
+
+
 # Preprocessing Pipeline:
 Hier Preprocessing Text:
 
