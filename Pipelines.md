@@ -108,11 +108,11 @@ This pipeline is ultimately used to perform the extraction of the patient journe
 
 
 The main steps of the pipeline include:
-1.      Extracting cohort information
-1.	Extracting activity labels
-2.	Adding start dates, end dates, and durations (optional)
-3.	Adding event types (optional)
-4.	Adding locations (optional)
+1. Extracting cohort information
+2.	Extracting activity labels
+3.	Adding start dates, end dates, and durations (optional)
+4.	Adding event types (optional)
+5.	Adding locations (optional)
 
 Additionally, we can also measure metrics.
 
