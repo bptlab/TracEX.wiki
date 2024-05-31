@@ -29,6 +29,8 @@ The generated patient journeys can be directly used as an input for the extracti
 # Preprocessing Pipeline:
 This pipeline is ultimately used to perform data cleaning, ensuring that the input data is accurate, consistent, and well-structured, which is crucial for reliable downstream analysis and processing.
 
+![preprocessor](https://github.com/bptlab/TracEX/assets/105175491/3a1b2307-51ac-4d0a-8472-cdb685e60204)
+
 The steps in our preprocessor pipeline inlucding
 
 Check Spelling: Corrects spelling errors to ensure textual data is accurate.
@@ -50,7 +52,6 @@ We do preprocessing step with queries to gpt.
 
 These steps include spellcheck, punctuation correction, and various time-related identifications and adjustments. Each step is applied by calling the private method __apply_preprocessing_step
 
-#### `__apply_preprocessing_step` Method
 ```python
 @staticmethod
 def __apply_preprocessing_step(text: str, prompt_name: str) -> str:
@@ -95,7 +96,9 @@ For example: `I went to the hospital on 2023/04/02. After 3 weeks, I finally cou
 
 Since we want our extraction pipeline to have an easier time later on, it's better to transform these related timestamps as well. That is why we included prompts to calculate those timestamps.
 
-So our output after Calculate Timestamps would be `I went to the hospital on 2023/04/02. And on the 2023/04/23, I finally could go home.`
+So our output after Calculate Timestamps would be 
+
+`I went to the hospital on 2023/04/02. And on the 2023/04/23, I finally could go home.`
 
 
 # Extraction Pipeline:
