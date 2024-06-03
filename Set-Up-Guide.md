@@ -29,7 +29,7 @@ Replace <image-id> with the ID of the Docker image that was just built. This com
 
 ### Download
 
-- Use git and run "git clone https://github.com/bptlab/TracEX" in the desired directory _(Using e.g. Git Bash)_
+- Use git and run `git clone https://github.com/bptlab/TracEX` in the desired directory _(Using e.g. Git Bash)_
 
 ### Installation
 - navigate to the root directory of TracEX in your terminal
