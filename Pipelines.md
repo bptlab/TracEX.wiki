@@ -167,7 +167,7 @@ If we could not find a cohort in the patient journey, we would return `None` in 
 
 **Class:** `ActivityLabeler`
 
-This module extracts activity labels from the data to identify specific activities within the event logs. 
+This module extracts activity labels from the data to identify specific activities within the Patient Journey. 
 It gets the provided Patient Journey (i.e. the data) as a list of the single sentences.
 The first step (`__number_patient_journey_sentences`) is to then number the sentences and concatenate them into one String again.
 This means for example the input 
@@ -179,8 +179,7 @@ This means for example the input
 (a list of Strings) gets returned as 
 
 ```python
-"1: I felt sick.
-2: I went to the doctor's."
+"1: I felt sick.\n2: I went to the doctor's."
 ```
 
 (one String).
@@ -195,13 +194,13 @@ Lastly, the output is split into the activity and the sentence_id and the functi
 
 ### Add Start Dates, End Dates, and Durations
 
-File Path: tracex_project/extraction/logic/modules/module_time_extractor.py
+**File Path:** tracex_project/extraction/logic/modules/module_time_extractor.py
 
-Class: TimeExtractor
+**Class:** TimeExtractor
 
 This module extracts time information from the patient journey, including start dates, end dates, and durations. It returns the resulting DataFrame, which contains the extracted start, end, and duration times in the correct format.
 
-Detailed Functions:
+**Detailed Functions:**
 
 ```python
 def __extract_start_date(self, row: pd.Series) -> str:
@@ -254,12 +253,11 @@ The method computes the duration by subtracting the start timestamp (time:timest
 
 Next, the method converts this duration into total seconds and uses the divmod function to break it down into hours, minutes, and seconds. The divmod function first divides the total seconds by 3600 (the number of seconds in an hour) to get the hours and the remainder of seconds. Then, it divides the remainder by 60 to get the minutes and seconds.
 
-Finally, the method returns the duration formatted as a string in the "HH:MM
-" format, ensuring that each unit is always represented by two digits for consistency and readability.
+Finally, the method returns the duration formatted as a string in the "HH:MM" format, ensuring that each unit is always represented by two digits for consistency and readability.
 
 ***
 
-The `__post_processing` method is designed to clean and fill missing values in the timestamps within a DataFrame. This method ensures that all date columns are properly formatted and any gaps in the data are handled appropriately.
+The `__post_processing` method is designed to clean and fill missing values in the timestamps within a DataFrame. Crucial time specifications are sometimes missing in Patient Journeys, but the pipeline requires a timestamp for every activity. This method ensures that all date columns are properly formatted and any gaps in the data are handled appropriately.
 
 The method defines several helper functions to carry out specific tasks:
 
@@ -286,7 +284,7 @@ The method defines several helper functions to carry out specific tasks:
        df[column] = df[column].ffill().bfill()
        return df
    ```
-   This function fills missing values in the column by carrying forward the next valid observation (forward fill) and then carrying backward the last valid observation (backward fill).
+   This function fills missing values in the column. First, missing values are filled by using the latest valid date that precedes the missing one. This does not address cases were the first dates in the DataFrame are missing. So afterwards, missing values are filled using the latest valid date that succeeds the missing one.
 
 **Fix End Dates:**
    ```python
