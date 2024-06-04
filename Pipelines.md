@@ -109,10 +109,10 @@ This pipeline is ultimately used to perform the extraction of the patient journe
 
 The main steps of the pipeline include:
 1. Extracting cohort information
-2.	Extracting activity labels
-3.	Adding start dates, end dates, and durations (optional)
-4.	Adding event types (optional)
-5.	Adding locations (optional)
+2. Extracting activity labels
+3. Adding start dates, end dates, and durations (optional)
+4. Adding event types (optional)
+5. Adding locations (optional)
 
 Additionally, we can also measure metrics.
 
@@ -122,14 +122,14 @@ If we for example don't choose to extract the timestamps, they would be filled w
 
 ### Extract cohort tags
 
-File path: tracex_project/extraction/logic/modules/module_cohort_tagger.py
+**File path:** tracex_project/extraction/logic/modules/module_cohort_tagger.py
 
-Class: CohortTagger
+**Class:** CohortTagger
 
 This is the module that extracts the cohort information from the patient journey.
 The cohort tags are condition, age, biological sex, origin and preexisting condition.
 
-Detailed functions:
+**Detailed functions:**
 
 ```python
 def __extract_cohort_tags(patient_journey) -> Dict[str, str]:
@@ -146,28 +146,26 @@ def __extract_cohort_tags(patient_journey) -> Dict[str, str]:
     return cohort_data
 ```
 
-This method queries the GPT model and asks for the cohorts. We then return a dictionary with all the cohorts.
+This method queries the GPT model and extracts the cohorts. It returns a dictionary with all the cohorts.
 
-Example: Giving a Patient Journey. 
+**Example:** Given a Patient Journey. 
 
 Our output could look like this: 
 
-`{'condition': 'Rheumatoid arthritis', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'Heart disease'}`
+`{'condition': 'Rheumatoid arthritis', condition_snomed_code: '69896004', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'Heart disease', 'preexisting_condition_snomed_code': '56265001'}`
 
-If we find nothing in a patient journey for a cohort, we would populate this cohort with `N/A`. A function named `__remove_placeholder` was written for this purpose. Assuming the above patient journey, we would not have found any pre-existing conditions in the text.
+If we do not find any cohort information, we would populate this cohort with `N/A`. A function named `__remove_placeholder` was written to replace 'N/A' with None  values. Assuming the patient journeydoes not contain any pre-existing conditions, then our output would look like this:
 
-Then our output would look like this:
+`{'condition': 'Rheumatoid arthritis', condition_snomed_code: '69896004' 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': None, 'preexisting_condition_snomed_code': None}`
 
-`{'condition': 'Rheumatoid arthritis', 'sex': 'female', 'age': '30', 'origin': 'United Kingdom', 'preexisting_condition': 'N/A'}`
-
-If we could not find a cohort in the patient journey, we would `return none` in this case.
+If we could not find a cohort in the patient journey, we would return `None` in this case.
 
 ---
 
 ### Extract activity labels
-File Path: `tracex_project/extraction/logic/modules/module_activity_labeler.py`
+**File Path:** `tracex_project/extraction/logic/modules/module_activity_labeler.py`
 
-Class: `ActivityLabeler`
+**Class:** `ActivityLabeler`
 
 This module extracts activity labels from the data to identify specific activities within the event logs. 
 It gets the provided Patient Journey (i.e. the data) as a list of the single sentences.
