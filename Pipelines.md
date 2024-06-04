@@ -303,9 +303,9 @@ In summary, the `__post_processing` method systematically ensures that all times
 
 ### Add event types
 
-File Path: tracex_project/extraction/logic/modules/module_event_type_classifier.py
+**File Path:** tracex_project/extraction/logic/modules/module_event_type_classifier.py
 
-Class: EventTypeClassifier
+**Class:** EventTypeClassifier
 
 This module classifies the event types of the activities. The given event types are 'Symptom Onset',
     'Symptom Offset', 'Diagnosis', 'Doctor visit', 'Treatment', 'Hospital admission', 'Hospital discharge',
@@ -314,7 +314,7 @@ This module classifies the event types of the activities. The given event types 
 After extraction we would return a dataframe with extracted event types.
 
 
-Detailed Functions:
+**Detailed Functions:**
 
 ```python
 def __classify_event_type(activity_label):
@@ -335,14 +335,14 @@ activity: `noticing fatigue and joint pains` would return `Symptom Onset`, which
 ---
 ### Add locations
 
-File Path: tracex_project/extraction/logic/modules/module_event_type_classifier.py
+**File Path:** tracex_project/extraction/logic/modules/module_event_type_classifier.py
 
-Class: LocationExtractor
+**Class:** LocationExtractor
 
 This is the module that extracts the location information from the patient journey to each activity.
-This means all activities are classified to the given locations "Home", "Hospital", "Doctors". After extraction we would return a dataframe with extracted locations.
+This means all activities are classified to the given locations "Home", "Hospital", "Doctors". After extraction we would return a DataFrame with the extracted locations.
 
-Detailed Functions:
+**Detailed Functions:**
 
 ```python
 def __classify_location(activity_label: str) -> str:
@@ -358,24 +358,24 @@ The __classify_location method retrieves a message template, appends the activit
 
 For example:
 
-activity: `noting improvement during follow-up appointment` would return `Doctors`, which we would use to enrich our dataframe.
+activity: `noticing improvement during follow-up appointment` would return `Doctors`, which we would use to enrich our dataframe.
 
 ---
 
-We can also measure metrics, but this modul do not return a data frame.
+We can also measure metrics, but this module does not return a DataFrame.
 
 ### Measure metrics
 
-File path: tracex_project/extraction/logic/modules/module_metrics_analyzer.py
+**File path:** tracex_project/extraction/logic/modules/module_metrics_analyzer.py
 
-Class: MetricsAnalyzer
+**Class:** MetricsAnalyzer
 
 This is the module that runs metrics on the pipelines output.
 The specified metrics currently used are:
-    - relevance of event information
-    - correctness of timestamps
+- relevance of event information
+- correctness of timestamps
 
-Detailed functions:
+**Detailed functions:**
 
    ```python
     @staticmethod
@@ -413,11 +413,11 @@ The `__rate_activity_relevance` method is a static method designed to rate the r
 
 For example:
 
-While examining a patient journey where the condition is having Covid-19.
+While examining a patient journey where the condition is Covid-19.
 
 activity: `noticing fatigue and joint pains` would return `High Relevance` and activity: `painting a picture` would return `No Relevance` 
 
-The `__rate_timestamps_correctness` method evaluates the correctness of start and end timestamps for a given activity within a patient's journey. 
+The `__rate_timestamps_correctness` method evaluates the correctness of start and end timestamps for a given activity within a Patient Journey. 
 
 ```python
 def __rate_timestamps_correctness(
@@ -441,7 +441,7 @@ def __rate_timestamps_correctness(
     return timestamp_correctness, linear_probability
 ```
 
-This method retrieves the activity, the timestamps, and the entire patient journey. It then queries the GPT model for an evaluation and returns the correctness assessment (true or false) along with the probability of how confident the model is with the answer.
+This method receives the activity, the timestamps, and the entire patient journey. It then queries the GPT model for an evaluation and returns the correctness assessment (true or false) along with a score of how confident the model is with the answer.
 
 For example:
 
